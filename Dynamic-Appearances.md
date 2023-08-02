@@ -44,7 +44,7 @@ All available attributes representing current state:
 | `{hair_color}` | hair color name from customization           |
 | `{legs_state}` | `flat`, `lifted`, `high_heels`, `flat_shoes` |
 
-> **Body type detection**
+> **Body type detection**  
 > There are currently no body mods that register body types with ArchiveXL.
 > Release 1.5.0 will have a built-in database of some known body mods.
 
