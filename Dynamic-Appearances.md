@@ -5,7 +5,7 @@ This is accomplished by interpolating properties values
 and applying conditions directly to appearance definitions and components,
 instead of having to manage tons of entity appearances for each color variant and suffix.
 
-In many cases you'll need just one root entity template and one appearance.
+In many cases you'll need just one appearance.
 
 ## How to activate
 
