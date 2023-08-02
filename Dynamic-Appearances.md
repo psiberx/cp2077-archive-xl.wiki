@@ -23,7 +23,7 @@ appearanceName: my_item
 ## Property interpolation
 
 Instead of defining different appearances that depend on appearance suffixes,
-you can use property interpolation to substitute parts of mesh path or mesh appearance name with dynamic values.
+you can use property interpolation to substitute parts of mesh path and mesh appearance name with dynamic values.
 
 To activate interpolation for a property, the value must start with `*`.
 For example:
