@@ -43,6 +43,7 @@ All available attributes representing current state:
 | `{skin_color}` | skin color name from customization           |
 | `{hair_color}` | hair color name from customization           |
 | `{legs_state}` | `flat`, `lifted`, `high_heels`, `flat_shoes` |
+| `{sleeves}`    | `full`, `part`                               |
 
 ## Variants
 
