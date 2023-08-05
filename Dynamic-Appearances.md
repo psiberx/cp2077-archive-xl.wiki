@@ -44,10 +44,6 @@ All available attributes representing current state:
 | `{hair_color}` | hair color name from customization           |
 | `{legs_state}` | `flat`, `lifted`, `high_heels`, `flat_shoes` |
 
-> **Body type detection**  
-> There are currently no body mods that register body types with ArchiveXL.  
-> Release 1.5.0 will have a built-in database of some known body mods.
-
 ## Variants
 
 To define different variants of your item you have to use a new syntax for item record's appearance name.
@@ -80,7 +76,9 @@ Items.my_item_black:
 ```
 
 In this case you can use different parts of variant name separately.
-Parts of variant name are available using `.` and part index (starting from 1):
+For example, one part for color name and another part for decal name.
+
+Parts of variant name are accessible using `.` and part index (starting from 1):
 
 | Placeholder   | Substitution    |
 |:--------------|:----------------|
@@ -94,7 +92,6 @@ You can define activation conditions for appearance definitions or single compon
 The concept is similar to appearance suffixes in its purpose:
 you can load different parts, apply different parts overrides, activate/deactivate components
 depending on the current state.
-For example, you can make your item invisible in FPP.
 
 To add condition you have to add the expression directly to appearance definition name (in `.app`) or component name.
 For example, appearance named `my_item&TPP` will be used only in TPP and replaced with a blank one in FPP.
@@ -102,7 +99,7 @@ For example, appearance named `my_item&TPP` will be used only in TPP and replace
 You can define multiple elements with the same name but different conditions.
 If several elements with the same name match the criteria,
 then one with the highest priority will be used.
-if several elements with the same name and the same highest priority match the criteria,
+if several elements with the same name and highest priority match the criteria,
 then the first in the order of definition will be used.
 
 | Appearance/Component  | Priority | Description                                                                              |
