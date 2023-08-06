@@ -39,10 +39,10 @@ All available attributes representing current state:
 |:---------------|:---------------------------------------------|
 | `{camera}`     | `fpp` or `tpp`                               |
 | `{gender}`     | `m` or `w`                                   |
-| `{body_type}`  | body name in snake case (for refits)         |
+| `{body}`  | body name in snake case (for refits)         |
 | `{skin_color}` | skin color name from customization           |
 | `{hair_color}` | hair color name from customization           |
-| `{legs_state}` | `flat`, `lifted`, `high_heels`, `flat_shoes` |
+| `{feet}` | `flat`, `lifted`, `high_heels`, `flat_shoes` |
 | `{sleeves}`    | `full`, `part`                               |
 
 ## Variants
@@ -105,8 +105,8 @@ then the first in the order of definition will be used.
 
 | Appearance/Component  | Priority | Description                                                                              |
 |:----------------------|:--------:|:-----------------------------------------------------------------------------------------|
-| `my_item!variant&TPP` |    1     | Has the highest priority because it requires a specific variant and one state condition. |
+| `my_item!variant&camera=tpp` |    1     | Has the highest priority because it requires a specific variant and one state condition. |
 | `my_item!variant`     |    2     | Has second priority because it requires a specific variant.                              |
-| `my_item&Female&TPP`  |    3     | Has third priority because it has two state conditions.                                  |
-| `my_item&TPP`         |    4     | Has fourth priority because it has one state condition.                                  |
+| `my_item&gender=w&camera=tpp`  |    3     | Has third priority because it has two state conditions.                                  |
+| `my_item&camera=tpp`         |    4     | Has fourth priority because it has one state condition.                                  |
 | `my_item`             |    5     | Has the lowest priority and will be used when no other elements match the criteria.      |
