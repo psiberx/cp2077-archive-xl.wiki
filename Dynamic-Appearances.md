@@ -95,7 +95,7 @@ you can load different parts, apply different parts overrides, activate/deactiva
 depending on the current state.
 
 To add condition you have to add the expression directly to appearance definition name (in `.app`) or component name.
-For example, appearance named `my_item&TPP` will be used only in TPP and replaced with a blank one in FPP.
+For example, appearance named `my_item&camera=tpp` will be used only in TPP and replaced with a blank one in FPP.
 
 You can define multiple elements with the same name but different conditions.
 If several elements with the same name match the criteria,
