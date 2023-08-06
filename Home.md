@@ -1,6 +1,6 @@
-## Dynamic Appearances
+## Dynamic appearances
 
-ArchiveXL 1.5.0 introduces new approach for creating clothing mods called Dynamic Appearance.
+ArchiveXL 1.5.0 introduces new approach for creating clothing mods called _dynamic appearance_.
 
 The main goal is to eliminate repetitive work.
 This is accomplished by interpolating properties values
