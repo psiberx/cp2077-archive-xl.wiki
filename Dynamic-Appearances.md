@@ -79,7 +79,7 @@ Items.my_item_black:
 In this case you can use different parts of variant name separately.
 For example, one part for color name and another part for decal name.
 
-Parts of variant name are accessible using `.` and part index (starting from 1):
+Variant parts can be accessed using `.` and part index (starting from 1):
 
 | Placeholder   | Substitution    |
 |:--------------|:----------------|
