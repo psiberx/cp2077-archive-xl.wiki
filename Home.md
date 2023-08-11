@@ -37,15 +37,16 @@ meshAppearance: default
 
 All available attributes representing current state:
 
-| Placeholder    | Substitution                                 |
-|:---------------|:---------------------------------------------|
-| `{camera}`     | `fpp` or `tpp`                               |
-| `{gender}`     | `m` or `w`                                   |
-| `{body}`       | body name in snake case (for refits)         |
-| `{skin_color}` | skin color name from customization           |
-| `{hair_color}` | hair color name from customization           |
-| `{feet}`       | `flat`, `lifted`, `high_heels`, `flat_shoes` |
-| `{sleeves}`    | `full`, `part`                               |
+| Placeholder    | Substitution                                                    |
+|:---------------|:----------------------------------------------------------------|
+| `{camera}`     | `fpp` or `tpp`                                                  |
+| `{gender}`     | `m` or `w`                                                      |
+| `{body}`       | `base_body` or body mod name in snake case                      |
+| `{arms}`       | `base_arms`, `mantis_blades`, `monowire`, `projectile_launcher` |
+| `{feet}`       | `flat`, `lifted`, `high_heels`, `flat_shoes`                    |
+| `{sleeves}`    | `full`, `part`                                                  |
+| `{skin_color}` | skin color name from customization                              |
+| `{hair_color}` | hair color name from customization                              |
 
 ### Variants
 
@@ -112,6 +113,127 @@ then the first in the order of definition will be used.
 | `my_item&gender=w&camera=tpp` |    3     | Has third priority because it has two state conditions.                                  |
 | `my_item&camera=tpp`          |    4     | Has fourth priority because it has one state condition.                                  |
 | `my_item`                     |    5     | Has the lowest priority and will be used when no other elements match the criteria.      |
+
+## Body types
+
+You can register your body mod as a body type with ArchiveXL
+to allow clothing items to automatically select a corresponding refit.
+
+To register a body type:
+
+1. Register body name using `.xl` configuration file:
+
+    ```yaml
+    player:
+      bodyTypes: [NewBody]
+    ```
+
+2. Add visual tag with the same name to any of your `.ent` or `.app`.
+
+Body type detection works with simple body replacements and with customization system.
+
+## Appearance suffixes
+
+### Body type
+
+The suffix `itemsFactoryAppearanceSuffix.BodyType` represents currently used body mod.
+It can be used to load a corresponding refit.
+
+To activate a new suffix, you must add it to `appearanceSuffixes`:
+
+```yaml
+Items.MyGloves:
+  appearanceSuffixes:
+    - !append itemsFactoryAppearanceSuffix.BodyType
+```
+
+The value of the suffix will be the name registered by body mod author or `&BaseBody` when no body mods used.
+
+### Arms state
+
+The suffix `itemsFactoryAppearanceSuffix.ArmsState` represents what type of cyberarms are used by the character.
+It can be used to properly render wrists and hands items depending on whether the character uses cyberarms.
+
+To activate a new suffix, you must add it to `appearanceSuffixes`:
+
+```yaml
+Items.MyGloves:
+  appearanceSuffixes:
+    - !append itemsFactoryAppearanceSuffix.ArmsState
+```
+
+| Cyberware           | Suffix                |
+|:--------------------|:----------------------|
+| None                | `&BaseArms`           |
+| Mantis Blades       | `&MantisBlades`       |
+| Monowire            | `&Monowire`           |
+| Projectile Launcher | `&ProjectileLauncher` |
+
+### Feet state
+
+The suffix `itemsFactoryAppearanceSuffix.FeetState` represents the state of the feet of female characters.
+It can be used to properly render tights or other legs clothing depending on whether the character is wearing shoes.
+
+To activate a new suffix, you must add it to `appearanceSuffixes`:
+
+```yaml
+Items.MyTights:
+  appearanceSuffixes:
+    - !append itemsFactoryAppearanceSuffix.FeetState
+```
+
+| Character | Footwear                      | Suffix       |
+|:----------|:------------------------------|:-------------|
+| Female    | Unequipped                    | `&Flat`      |
+| Female    | Equipped without tags         | `&Lifted`    |
+| Female    | Equipped with `HighHeels` tag | `&HighHeels` |
+| Female    | Equipped with `FlatShoes` tag | `&FlatShoes` |
+| Male      | Any                           | (empty)      |
+
+## Components overrides
+
+To hide submeshes of the owner entity, such as body parts, in your appearance definition you must
+add a `partsOverrides` entry with a blank `partResource` and add `componentOverrides` using entity's component names.
+
+It's similar to how you override parts of your own meshes, but instead you use the component names of the entity
+that wears your item, such as `t0_000_pma_base__full` or `l0_000_pwa_base__cs_flat`.
+
+## Visual tags
+
+To apply visual tags to an item you must add them to `visualTags` property of your appearance definition
+or to `visualTagsSchema` of your root entity template.
+
+Known visual tags defined by the game:
+
+| Tag             | Effect                                                                      |
+|:----------------|:----------------------------------------------------------------------------|
+| `hide_H1`       | Hides an item in the `Head` slot.                                           |
+| `hide_F1`       | Hides an item in the `Eyes` slot.                                           |
+| `hide_T1`       | Hides an item in the `Chest` slot.                                          |
+| `hide_T2`       | Hides an item in the `Torso` slot.                                          |
+| `hide_L1`       | Hides an item in the `Legs` slot.                                           |
+| `hide_S1`       | Hides an item in the `Feet` slot.                                           |
+| `hide_T1part`   | Toggles the partial suffix (`&Full` →`&Part`) when applied to `Torso` item. |
+| `hide_Hair`     | Hides hair.                                                                 |
+| `hide_Genitals` | Hides genitals in uncensored mode and underware in censored mode.           |
+
+Custom visual tags defined by the mod:
+
+| Tag                 | Effect                                  |
+|:--------------------|:----------------------------------------|
+| `hide_Head`         | Hides head.                             |
+| `hide_Torso`        | Hides the whole torso.                  |
+| `hide_LowerAbdomen` | Hides lower abdomen.                    |
+| `hide_UpperAbdomen` | Hides upper abdomen.                    |
+| `hide_CollarBone`   | Hides collar bone area.                 |
+| `hide_Arms`         | Hides head.                             |
+| `hide_Thighs`       | Hides thighs.                           |
+| `hide_Calves`       | Hides calves.                           |
+| `hide_Ankles`       | Hides ankles.                           |
+| `hide_Feet`         | Hides feet.                             |
+| `hide_Legs`         | Hides the whole legs.                   |
+| `force_Hair`        | Forces visible hair for head items.     |
+| `force_FlatFeet`    | Forces flat feet for female characters. |
 
 ## Extending resources
 
@@ -248,48 +370,3 @@ Language codes used by the game:
 | `es-mx` | Latin American Spanish | `hu-hu` | Hungarian            |
 | `kr-kr` | Korean                 | `tr-tr` | Turkish              |
 | `zh-cn` | Simplified Chinese     | `th-th` | Thai                 |
-
-## Overriding submeshes
-
-To hide submeshes of the owner entity, such as body parts, in your appearance definition you must
-add a `partsOverrides` entry with a blank `partResource` and add `componentOverrides` using entity's component names.
-
-It's similar to how you override parts of your own meshes, but instead you use the component names of the entity
-that wears your item, such as `t0_000_pma_base__full` or `l0_000_pwa_base__cs_flat`.
-
-## Adding visual tags
-
-To apply visual tags to an item you must add them to `visualTags` property of your appearance definition
-or to `visualTagsSchema` of your root entity template.
-
-Known visual tags defined by the game:
-
-| Tag             | Effect                                                                      |
-|:----------------|:----------------------------------------------------------------------------|
-| `hide_H1`       | Hides an item in the `Head` slot.                                           |
-| `hide_F1`       | Hides an item in the `Eyes` slot.                                           |
-| `hide_T1`       | Hides an item in the `Chest` slot.                                          |
-| `hide_T2`       | Hides an item in the `Torso` slot.                                          |
-| `hide_L1`       | Hides an item in the `Legs` slot.                                           |
-| `hide_S1`       | Hides an item in the `Feet` slot.                                           |
-| `hide_T1part`   | Toggles the partial suffix (`&Full` →`&Part`) when applied to `Torso` item. |
-| `hide_Hair`     | Hides hair.                                                                 |
-| `hide_Genitals` | Hides genitals in uncensored mode and underware in censored mode.           |
-
-Custom visual tags defined by the mod:
-
-| Tag                 | Effect                                  |
-|:--------------------|:----------------------------------------|
-| `hide_Head`         | Hides head.                             |
-| `hide_Torso`        | Hides the whole torso.                  |
-| `hide_LowerAbdomen` | Hides lower abdomen.                    |
-| `hide_UpperAbdomen` | Hides upper abdomen.                    |
-| `hide_CollarBone`   | Hides collar bone area.                 |
-| `hide_Arms`         | Hides head.                             |
-| `hide_Thighs`       | Hides thighs.                           |
-| `hide_Calves`       | Hides calves.                           |
-| `hide_Ankles`       | Hides ankles.                           |
-| `hide_Feet`         | Hides feet.                             |
-| `hide_Legs`         | Hides the whole legs.                   |
-| `force_Hair`        | Forces visible hair for head items.     |
-| `force_FlatFeet`    | Forces flat feet for female characters. |
