@@ -47,6 +47,7 @@ All available attributes representing current state:
 | `{sleeves}`    | `full`, `part`                                                  |
 | `{skin_color}` | skin color name from customization                              |
 | `{hair_color}` | hair color name from customization                              |
+| `{hair_type}`  | `bald`, `buzz`, `short`, `long`, `dreads`                       |
 
 ### Variants
 
